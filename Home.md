@@ -54,7 +54,6 @@ Seguido de éstas funciones, definimos en orden las funciones que representan ca
 void registro(struct usuario_estructura usuarios_completo[], int *n);
 void login(struct usuario_estructura usuarios_completo[], int n, int *codigo, struct teatro cartelera[], int num_obras, int *fin, bool *cont);
 void showCartelera(struct teatro cartelera[], int i);
-void buscarObra(struct teatro cartelera[], int i);
 void seeProfile(struct usuario_estructura usuarios_completo[], int codigo);
 void comprarObra(struct usuario_estructura usuarios_completo[], int codigo, struct teatro cartelera[], int num_obras);
 void exitProg(struct usuario_estructura usuarios_completo[], int *fin, bool *cont, struct teatro cartelera[], int num_obras);
@@ -133,19 +132,15 @@ while (cont) { //cuando el booleano se cambie a 0 (false) , se cierra el program
 				showCartelera(cartelera, num_obras);
 				break;
 
-			case 4://Buscar obras en la base de datos
-				buscarObra(cartelera, num_obras);
-				break;
-
-			case 5: //SALIR DEL PORGRAMA
-			case 8: //SALIR DEL PROGRAMA
+			case 4: //SALIR DEL PORGRAMA
+			case 7: //SALIR DEL PROGRAMA
 				exitProg(usuarios, &fin, &cont, num_usuarios, cartelera, num_obras);
 				break;
 
-			case 6: // VER PERFIL
+			case 5: // VER PERFIL
 				seeProfile(usuarios, cod_usuario);
 				break;
-			case 7://COMPRAR ENTRADAS
+			case 6://COMPRAR ENTRADAS
 				showCartelera(cartelera, num_obras);
 				comprarObra(usuarios, cod_usuario, cartelera, num_obras);
 				break;
