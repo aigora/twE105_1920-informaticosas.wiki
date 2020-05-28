@@ -171,3 +171,117 @@ void login(struct usuario_estructura usuarios_completo[], int n, int *codigo, st
 	Sleep(500);
 }
 ```
+### Ver Cartelera
+Esta función muestra las obras que hay disponibles en el teatro.
+_llamada_ : `showCartelera(cartelera, num_obras);`
+
+Se le pasan el vector de estructuras donde se han guardado los datos del fichero y el numero de obras.
+```
+void showCartelera(struct teatro cartelera[], int i) {
+	int n = 0;
+	//system("cls");
+	printf("------------------OBRAS------------------\n");
+	for (n = 0; n < i; n++) {
+		printf("Codigo de la obra: %d \n", n + 1);
+		printf("OBRA: %s \n", cartelera[n].obra);
+		printf("Numero de asientos disponibles: %d \n", cartelera[n].asientos);
+		printf("\n");
+	}
+	//Esto lo utlizamos para que no salga el menu mientras se muestran las obras por pantalla
+	getchar();
+	printf("-----------------------------------------");
+	getchar();
+	//system("cls");
+}
+```
+### Buscar Obra
+### Ver Perfil
+Esta opción solo está en el menú que sale una vez hayas iniciado sesión. Con ella puedes ver los datos de tu perfil.
+
+_llamada_ : `seeProfile(usuarios, cod_usuario); `
+
+Se le pasa el vector de estructuras de usuarios y el código de usuario para que la función te muestre solo tu perfil.El valor del codigo de usuario se le ha asociado en el momento que entras inicias sesión.
+```
+void seeProfile(struct usuario_estructura usuarios_completo[], int codigo) {
+
+	system("cls");
+	printf("------PERFIL DE USUARIO------\n");
+	printf("Nombre:  %s\n", usuarios_completo[codigo].nombre);
+	printf("Apellidos:  %s %s\n", usuarios_completo[codigo].apellido1, usuarios_completo[codigo].apellido2);
+	printf("Codigo Usuario:  %d\n ", codigo);
+	printf("Numero de entradas compradas:  %d\n", usuarios_completo[codigo].num_entradas);
+
+	getchar();
+	printf("------------------------------");
+	getchar();
+
+	system("cls");
+}
+```
+### Comprar Entradas
+En esta función se pide al usuario cuantas entradas quiere comprar y de qué obra.
+_llamada_ : `comprarObra(usuarios, cod_usuario, cartelera, num_obras); `
+
+Se le pasan ambos vectores y el codigo de usuario para que se guarden las obras compradas en su perfil.
+```
+void comprarObra(struct usuario_estructura usuarios_completo[], int codigo, struct teatro cartelera[], int num_obras) {
+	int cod_obra = 0;
+	int entradas = 0;
+
+	printf("-------COMPRA DE ENTRADAS------- \n");
+
+	printf("Introduzca el CODIGO de la obra que quiere comprar:\n");
+	scanf("%d", &cod_obra);
+
+	while (cod_obra > num_obras) {
+		printf("Ese codigo no correspone a ninguna obra.\n");
+		printf("Vuelve a introducir el codigo: \n");
+		scanf("%d", &cod_obra);
+	}
+	printf("Usted ha elegido la obra: %s \n", cartelera[cod_obra - 1].obra); // restamos 1 porque estan almacenadas desde el 0 pero para que en el menú quedé bonito, le hemso sumado 1.
+
+	printf("¿Cuantas entradas desea comprar? \n");
+	scanf("%d", &entradas);
+	while (entradas >= cartelera[cod_obra - 1].asientos) {
+		printf("No hay ese numero de asientos disponibles.\n");
+		printf("Vuelve a introducir el numero de entradas que desea comprar: \n");
+		scanf("%d", &entradas);
+	}
+
+	printf("Usted ha comprado %d entradas para la obra: %s \n", entradas,cartelera[cod_obra - 1].obra);
+	printf("-------------------------------- \n");
+	Sleep(500);
+	usuarios_completo[codigo].num_entradas += entradas; // sumamos las entradas compradas a el total de entradas compradas por el usuario
+	cartelera[cod_obra - 1].asientos -= entradas; // restamos las entradas compradas por el usuario al numero total de entradas disponibles 
+
+	system("cls");
+}
+```
+
+### Salir de programa
+En esta función se guarda todo lo almacenado en los vectores de estructuras es sus respectivos ficheros. Además, se modifican los valores de fin y cont, para que se salga del bucle y se cierre el programa.
+
+_llamada_ : `exitProg(usuarios, &fin, &cont, num_usuarios, cartelera, num_obras); `
+
+Fin y cont se le pasa por referncia porque modifica su valor.
+```
+int aux = 0;
+
+	printf("Saliendo del programa...\n");
+
+	FILE *f_usuarios, *f_cartelera; //volvemos a abrir los ficheros
+	f_usuarios = fopen("listaUsuarios.txt", "wb");
+	f_cartelera = fopen("cartelera.txt", "w");
+
+	//COPIAMOS TODOS LOS CAMBIOS Y LO QUE NO HA SIDO CAMBIADO OTRA VEZ A LOS FICHEROS
+	fwrite(usuarios_completo, sizeof(struct usuario_estructura), num_usuarios, f_usuarios); //reescribimos en el fichero todos los usuarios antiguos mas el nuevo
+	for (aux = 0; aux < num_obras; aux++) {//copiamos linea a linea al fichero que guarda las obras, hasta que llega al numero total de obras
+		fprintf(f_cartelera, "%d %s\n", cartelera[aux].asientos, cartelera[aux].obra);
+	}
+
+	fclose(f_usuarios); //ceramos los ficheros
+	fclose(f_cartelera);
+	*fin = 1; // cambiamos lo valores de fin y el booleano para que el programa se cierre (como queremos utilizar el nuevo valor en el main, usamos punteros)
+	*cont = false;
+}
+```
