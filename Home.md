@@ -146,4 +146,54 @@ fclose(f_obras);
 ```
 Guardamos todo otra vez en los ficheros cuando salimos de programa, en la función `void exitProg(struct usuario_estructura usuarios_completo[], int *fin, bool *cont, struct teatro cartelera[], int num_obras);` 
 
+Lo siguiente y último del _main_ consiste en un bucle anidado y un switch-case, dónde dependiendo de la opción que desee el cliente, se va al case que corresponde y se llama a la función deseada.
+```
+while (cont) { //cuando el booleano se cambie a 0 (false) , se cierra el programa
+		fin = 0;
+		n = 0;
 
+		while (fin == 0) {
+			inicio(n);
+			n = 1;//como ya ha iniciliazado una vez, se cambi aa 1 para que muestre el otro mensaje de inicio
+			switch (menuinicio(cod_usuario)) { //le pasamos el codigo de usuario, para que muestre un menu u otro dependiendo si ha iniciado sesion
+
+			case 1: //REGISTRO
+				registro(usuarios, &num_usuarios); //le pasamos por referencia el numero de usuarios, porque la funcion le cambiara el valor cuando se regustre un usuario mas
+				break;
+
+			case 2: //INICIO DE SESION
+				login(usuarios, num_usuarios, &cod_usuario, cartelera, num_obras, &fin, &cont);//
+																							   //printf("%d\n", cod_usuario); //comprobacion
+				break;
+
+			case 3: //VER CARTELERA
+				showCartelera(cartelera, num_obras);
+				break;
+
+			case 4://Buscar obras en la base de datos
+				buscarObra(cartelera, num_obras);
+				break;
+
+			case 5: //SALIR DEL PORGRAMA
+			case 8: //SALIR DEL PROGRAMA
+				exitProg(usuarios, &fin, &cont, num_usuarios, cartelera, num_obras);
+				break;
+
+			case 6: // VER PERFIL
+				seeProfile(usuarios, cod_usuario);
+				break;
+			case 7://COMPRAR ENTRADAS
+				showCartelera(cartelera, num_obras);
+				comprarObra(usuarios, cod_usuario, cartelera, num_obras);
+				break;
+
+
+			default:  printf("Esta opcion no es valida. PRUEBE DE NUEVO\n");
+			}//switch del menu principal
+
+		}//while del fin	
+		system("pause");
+	}//while del booleano
+
+}//salida del main
+```
