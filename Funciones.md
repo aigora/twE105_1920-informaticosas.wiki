@@ -172,6 +172,7 @@ void login(struct usuario_estructura usuarios_completo[], int n, int *codigo, st
 ```
 ### Ver Cartelera
 Esta función muestra las obras que hay disponibles en el teatro.
+
 _llamada_ : `showCartelera(cartelera, num_obras);`
 
 Se le pasan el vector de estructuras donde se han guardado los datos del fichero y el numero de obras.
