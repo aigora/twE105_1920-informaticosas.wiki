@@ -194,7 +194,7 @@ void showCartelera(struct teatro cartelera[], int i) {
 	//system("cls");
 }
 ```
-### Buscar Obra
+
 ### Ver Perfil
 Esta opción solo está en el menú que sale una vez hayas iniciado sesión. Con ella puedes ver los datos de tu perfil.
 
