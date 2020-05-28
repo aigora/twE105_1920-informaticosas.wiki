@@ -11,8 +11,7 @@ int menuinicio(int codigo) { //le pasamos el codigo de usuario
 		printf("1-Registrarse\n");
 		printf("2-Inicio de SesiÃ³n.\n");
 		printf("3-Ver Cartelera\n");
-		printf("4-Buscar obras\n");
-		printf("5-Salir del Programa\n");
+		printf("4-Salir del Programa\n");
 
 		scanf("%d", &opcion);
 		//system("cls");
@@ -22,7 +21,7 @@ int menuinicio(int codigo) { //le pasamos el codigo de usuario
 		printf("2-Comprar entradas\n");
 		printf("3 - Salir\n");
 		scanf("%d", &opcion);
-		opcion += 5; // Para hacerlo bonito y no quitar el 1 y el 2, pero que no se confunda con el 1 y el 2 de el otro.
+		opcion += 4; // Para hacerlo bonito y no quitar el 1 y el 2, pero que no se confunda con el 1 y el 2 de el otro.
 	  //system("cls");
 	}
 
