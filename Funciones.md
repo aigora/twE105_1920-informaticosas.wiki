@@ -285,3 +285,4 @@ int aux = 0;
 	*cont = false;
 }
 ```
+En esta función abrimos los ficheros otra vez y utilizamos la función fwrite () para copiar en el fichero en modo binario y la función fprintf() para copiar en el fichero en modo texto.Cuando acabmos, se cierran totra vez los ficheros.
