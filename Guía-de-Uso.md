@@ -5,6 +5,7 @@ Se abre el programa y sale el logo y el menú principal:
 
 ### Opción 1: Registrarse
 
+Esto es lo primero que hay que hacer cuando se inicia el programa, para así disponer del usuario y la contraseña.
 Selecciona la opción 1 y se van rellenando los datos que se piden:
 
 ![](https://github.com/aigora/twE105_1920-informaticosas/blob/master/Images/02-registro.PNG)
