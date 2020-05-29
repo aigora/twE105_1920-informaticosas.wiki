@@ -7,16 +7,16 @@
 int menuinicio(int codigo) { //le pasamos el codigo de usuario
 	int opcion;
 
-	if (codigo == -1) {	//menÃº que saldrÃ¡ para usuarios no registrados
+	if (codigo == -1) {	//menu que saldrá para usuarios no registrados
 		printf("1-Registrarse\n");
-		printf("2-Inicio de SesiÃ³n.\n");
+		printf("2-Inicio de Sesión.\n");
 		printf("3-Ver Cartelera\n");
 		printf("4-Salir del Programa\n");
 
 		scanf("%d", &opcion);
 		//system("cls");
 	}
-	else { //menu que saldrÃ¡ a los usuaris que ya se han registardo
+	else { //menu que saldrá a los usuaris que ya se han registardo
 		printf("1-Ver Perfil\n");
 		printf("2-Comprar entradas\n");
 		printf("3 - Salir\n");
