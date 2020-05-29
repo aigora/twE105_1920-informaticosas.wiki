@@ -1,7 +1,7 @@
 # GUIA
 Se abre el programa y sale el logo y el menú principal: 
 
-![](https://github.com/aigora/twE105_1920-informaticosas/blob/master/Images/01-logomenu.PNG)
+![](https://github.com/aigora/twE105_1920-informaticosas/blob/master/Images/01-logomenubueno.PNG)
 
 ### Opción 1: Registrarse
 
