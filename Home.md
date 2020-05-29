@@ -5,6 +5,7 @@ Welcome to the twE105_1920-informaticosas wiki!
 
 Durante este cuatrimestre hemos estado trabajando en este programa de informática usando el Visual Studio en lenguaje C.
 El programa consiste en un teatro llamadO “LA ULTIMA” , en el que iniciando sesión uno puede ver las obras que se anuncian en el teatro y puede comprar las entradas.
+
 El programa no sigue el  mismo diagrama de flujo qué el que inicialmente estaba previsto, pero esto se debe a que si seguíamos con el diagrama se quedaba un código más engorroso y difícil de entender. Aún así, lo principal sí que lo hemos seguido, son los submenús lo que hemos cambiado respecto del inicial.
 ## CODIGO: 
 En primer lugar hemos introducido las _librerías_ que vamos a usar: 
@@ -155,3 +156,9 @@ while (cont) { //cuando el booleano se cambie a 0 (false) , se cierra el program
 
 }//salida del main
 ```
+
+
+
+### Objetivos y Conclusiones que sacamos del trabajo 
+Este trabajo nos ha servido para mejorar y agilizar nuestro conocimiento sobre la programacion en C. Lidiando con los problemas que nos iba dando el programa hemos aprendido a no cometer errores tontos y a detectar fallos mas rápido, lo que en un futuro nos vendrá muy bien si queremos seguir programando.
+Además, se tiene una mejor visión en general de como planificar y escribir un código que en una futura empresa nos puedan pedir.
