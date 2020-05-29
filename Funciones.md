@@ -279,10 +279,10 @@ int aux = 0;
 		fprintf(f_cartelera, "%d %s\n", cartelera[aux].asientos, cartelera[aux].obra);
 	}
 
-	fclose(f_usuarios); //ceramos los ficheros
+	fclose(f_usuarios); //cerramos los ficheros
 	fclose(f_cartelera);
 	*fin = 1; // cambiamos lo valores de fin y el booleano para que el programa se cierre (como queremos utilizar el nuevo valor en el main, usamos punteros)
 	*cont = false;
 }
 ```
-En esta función abrimos los ficheros otra vez y utilizamos la función fwrite () para copiar en el fichero en modo binario y la función fprintf() para copiar en el fichero en modo texto.Cuando acabmos, se cierran totra vez los ficheros.
+En esta función abrimos los ficheros otra vez y utilizamos la función fwrite () para copiar en el fichero en modo binario y la función fprintf() para copiar en el fichero en modo texto.Copiamos con la misma separación con la que hemos leído, es decir, numAsientos nombreObra. Cuando acabamos, se cierran otra vez los ficheros.
