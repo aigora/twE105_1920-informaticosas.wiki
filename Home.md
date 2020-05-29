@@ -15,7 +15,7 @@ En primer lugar hemos introducido las _librerías_ que vamos a usar:
 
 `#include <bool.h>` : define los tipos true y false que usaremos para abrir y cerrar el programa.
 
-`#include <windows.h>` :
+`#include <windows.h>` : funcion que nos permite usar `system("CHCP 1252")` que muestra bien las tildes y las ñ.
 
 `#include <stdlib.h>` : contiene protoipos para la utilizacion de memoria dinámica.
 
