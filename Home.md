@@ -157,7 +157,10 @@ while (cont) { //cuando el booleano se cambie a 0 (false) , se cierra el program
 }//salida del main
 ```
 Después del main, vienen todas las funciones declaradas anteriormente (explicadas en otra pagina de la wiki).
+
 **Fin del Codigo**
+## Guia de uso
+(otra pagina de la wiki)
 
 ## Objetivos y Conclusiones que sacamos del trabajo 
 Este trabajo nos ha servido para mejorar y agilizar nuestro conocimiento sobre la programacion en C. Lidiando con los problemas que nos iba dando el programa hemos aprendido a no cometer errores tontos y a detectar fallos mas rápido, lo que en un futuro nos vendrá muy bien si queremos seguir programando.
