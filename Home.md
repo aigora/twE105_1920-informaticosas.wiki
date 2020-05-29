@@ -159,6 +159,7 @@ while (cont) { //cuando el booleano se cambie a 0 (false) , se cierra el program
 
 
 
-### Objetivos y Conclusiones que sacamos del trabajo 
+## Objetivos y Conclusiones que sacamos del trabajo 
 Este trabajo nos ha servido para mejorar y agilizar nuestro conocimiento sobre la programacion en C. Lidiando con los problemas que nos iba dando el programa hemos aprendido a no cometer errores tontos y a detectar fallos mas rápido, lo que en un futuro nos vendrá muy bien si queremos seguir programando.
 Además, se tiene una mejor visión en general de como planificar y escribir un código que en una futura empresa nos puedan pedir.
+Es un programa que se puede mejorar en muchos aspectos, incluyéndole funciones nuevas y memoria dinámica para la lectura de ficheros pero en conjunto es un programa fácil, sencillo y del que estamos muy contentos con el resultado.
