@@ -57,7 +57,7 @@ void login(struct usuario_estructura usuarios_completo[], int n, int *codigo, st
 void showCartelera(struct teatro cartelera[], int i);
 void seeProfile(struct usuario_estructura usuarios_completo[], int codigo);
 void comprarObra(struct usuario_estructura usuarios_completo[], int codigo, struct teatro cartelera[], int num_obras);
-void exitProg(struct usuario_estructura usuarios_completo[], int *fin, bool *cont, struct teatro cartelera[], int num_obras);
+void exitProg(struct usuario_estructura usuarios_completo[], int *fin, bool *cont, int num_usuarios, struct teatro cartelera[], int num_obras);
 ```
 (En otra página se explica cada función más detenidamente).
 
