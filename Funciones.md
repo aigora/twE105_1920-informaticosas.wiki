@@ -34,7 +34,7 @@ char inicio(int n) { // n es el numero de iteraciones que se hacen
 	//system("cls");
 	if (n == 0) {// al empezar el programa, te sale el mensaje inicial
 		logo();
-		printf("Bienvenidos al Teatro La Ultima, introduzca la opcion que desee: \n");
+		printf("Bienvenidos al Teatro LA ULTIMA, introduzca la opcion que desee: \n");
 	}
 	else {
 		(printf("Quiere hacer algo mas\n"));
@@ -137,7 +137,7 @@ void login(struct usuario_estructura usuarios_completo[], int n, int *codigo, st
 		intentos++;
 		if (intentos == 4) {
 			printf("NÃºmero de intentos agotados. Saliendo del programa...\n"); //como el programa se acaba si te equivocas de contraseÃ±a, hay que pasar todas las variables a la funcion exitProg, que al estar dentro de otra funcion, hay que pasarle tambien a la funcion login todo las variables
-			exitProg(usuarios_completo, n, fin, cont, n, cartelera, num_obras);  //no ponemos & delante de fin ni del booleano porque ya estamos pasando por refencia porque estamos dentro de otra funcion a la que ya le hemos hecho el paso por referenca de tales variables
+			exitProg(usuarios_completo, fin, cont, n, cartelera, num_obras);  //no ponemos & delante de fin ni del booleano porque ya estamos pasando por refencia porque estamos dentro de otra funcion a la que ya le hemos hecho el paso por referenca de tales variables
 		}
 
 		printf("NÃºmero de intentos restantes: %d.\n", 4 - intentos);
